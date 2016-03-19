@@ -1,0 +1,3 @@
+Welcome to the Blockheads-MessageBot wiki!
+
+The wiki will eventually contain a guide for creating a basic extension, and a description of each function. It is currently under construction...
