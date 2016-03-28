@@ -1,4 +1,4 @@
-This guide uses the 5.1 version of the bot, which has not yet been released. To make it work on older versions of the bot, simply add `new` before the MessageBotExtension statement. 
+
 
 **Review needed. This page may contain errors.**
 
