@@ -64,21 +64,21 @@ All of these functions follow the same general pattern.
 
 If a listener is being added, then the function accepts two parameters. First, a string `uniqueId`. This will be used to identify the listener and can later be used to remove it. Second, a function `listener`. This must be a function which will be called whenever a message of the attached type is received. The function will return true if the listener has been successfully attached, or false if it fails. The listener function will be passed a single parameter following the pattern `{name: "SERVER", message: "Hello", safe: true}`. UniqueIds are not shared between listener types. 
 
-- addJoinListener - When a player joins
-- addLeaveListener - When a player leaves
-- addTriggerListener - When a player says something
-- addServerListener - When the server says something (contains messages sent from the portal)
+- `addJoinListener(uniqueId, listener)` - When a player joins
+- `addLeaveListener(uniqueId, listener)` - When a player leaves
+- `addTriggerListener(uniqueId, listener)` - When a player says something
+- `addServerListener(uniqueId, listener)` - When the server says something (contains messages sent from the portal)
 
 There are two special listener cases. These listeners can be added in the same way as the other listeners, but will be passed a string rather than an object. **BeforeSendListeners must return a string to be sent or the message will not be sent.**
 
-- addOtherListener - Called when the bot fails to parse the message.
-- addBeforeSendListener - Called before anything is sent either through the console, by the bot, or by an extension. 
+- `addOtherListener(uniqueId, listener)` - Called when the bot fails to parse the message.
+- `addBeforeSendListener(uniqueId, listener)` - Called before anything is sent either through the console, by the bot, or by an extension. 
 
 Removing listeners is easily done. Simply pass the `uniqueId` of the listener the appropriate function.  
 
-- removeJoinListener
-- removeLeaveListener
-- removeTriggerListener
-- removeServerListener
-- removeOtherListener
-- removeBeforeSendListener
+- `removeJoinListener(uniqueId)`
+- `removeLeaveListener(uniqueId)`
+- `removeTriggerListener(uniqueId)`
+- `removeServerListener(uniqueId)`
+- `removeOtherListener(uniqueId)`
+- `removeBeforeSendListener(uniqueId)`
