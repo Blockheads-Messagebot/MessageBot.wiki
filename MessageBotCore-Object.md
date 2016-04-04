@@ -13,7 +13,6 @@ This page describes each function and property available in the bot's core. All 
 
 ##### Boolean
 - `listening` - Whether or not the bot is polling for new chat.
-- `_shouldListen` - Set by the listening control functions to signal the whether the bot should stop listening. 
 
 ##### Array
 - `online` - The names of all online players, includes SERVER.
@@ -42,8 +41,7 @@ These are listed within groups according to their use.
 - `enterCheck(event, core)` - Attached to the input element on the page to let the user send messages, sends messages if they press return or enter. 
 
 ##### Receiving and Parsing Chat
-- `pollChat(core)` - Checks for new chat messages using `chatId` and automatically calls `parseMessage` for each new message received. If it receives an error that the server is offline, it will delay calling itself according to the time specified in `checkOnlineWait`. If the server is online, and `_shouldListen` is true, then it will call itself 5 seconds later. `core` is a reference to this object.
-- `checkOnline(core)` - Checks if the server is online, if it is, calls `startListening`. Otherwise, calls itself again according to the time specified in `checkOnlineWait`. `core` is a reference to this object.
+- `pollChat(core, auto=true)` - Checks for new chat messages using `chatId` and automatically calls `parseMessage` for each new message received. If it receives an error that the server is offline, it will delay calling itself according to the time specified in `checkOnlineWait`. If the server is online, and `auto` is true, then it will call itself 5 seconds later. `core` is a reference to this object.
 - `parseMessage(message)` - Parses a string chat message and extracts the sender and the message if possible. It then calls the appropriate methods within the `joinFuncs`, `leaveFuncs`, `triggerFuncs`, `serverFuncs`, and `otherFuncs` objects. 
 
 ##### DOM Modification
