@@ -55,7 +55,6 @@ These are listed within groups according to their use.
 
 ##### Controlling the Core
 - `startListening()` - If the core is not listening to chat, tells it to start listening, using the global `chatId` as a starting point. 
-- `stopListening()` - Signals that the core should no longer listen to chat. 
 
 ##### Adding and Removing Listeners
 
