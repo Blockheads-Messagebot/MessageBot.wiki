@@ -10,7 +10,6 @@ This page describes each function and property available in the bot's core. All 
 - `checkOnlineWait` - How long to wait in seconds before checking if the server is online if it goes offline.
 - `chatMsgMaxCount` - Maximum number of messages to keep on the page. 
 - `chatId` - ID used when fetching new messages to avoid redundant messages. Internally managed. 
-- `postMessageReference` - Interval reference which is used to send at most one message per second.
 
 ##### Boolean
 - `listening` - Whether or not the bot is polling for new chat.
