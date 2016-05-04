@@ -1,6 +1,4 @@
-
-
-**Review needed. This page may contain errors.**
+**This page is/will be outdated.**
 
 ## Creating the Temporary Ban Extension
 #### Goals 
