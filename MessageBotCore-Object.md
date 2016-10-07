@@ -1,3 +1,5 @@
+## This page is outdated and will be removed at the release of 6.0. 
+
 This page describes each function and property available in the bot's core. All listed functions and properties can be accessed by extensions through `extension.core.property` or `extension.core.function`. If a mutator function is provided for a property, it should be used instead of changing the property directly. 
 
 ### Properties By Type
