@@ -1,5 +1,3 @@
-**WIP.**
-
 ### Goals
 0. Create an extension
 0. Listen to chat in the server
@@ -75,9 +73,52 @@ var marcopolo = MessageBotExtension('marcopolo');
 }(marcopolo));
 ```
 
-At this point, you have code which will run. Go give it a shot! Start the bot, open your developer tools (Try F12), and paste the above code into the console tab. Then type `/marco` in chat. If all went well, you will get "Polo!" as a response. 
+At this point, you have code which will run. Go give it a shot! Start the bot, open your developer tools (Try pressing F12), and paste the above code into the console tab. Then type `/marco` in chat. If all went well, you will get "Polo!" as a response.
 
-TODO. 
-- ex.uninstall
-- ex.setAutoLaunch
-- publishing
+---
+
+Though the extension works right now, it is not complete. No one but you can use it! To publish it so others can install it, just a few more things need to be added. First, let's add an uninstall function. This function should remove any hook listeners, remove any tabs added to the bot, and remove any stored data from the browser's storage. In this extension, we just need to remove the listener. 
+
+```JavaScript
+var marcopolo = MessageBotExtension('marcopolo');
+
+(function(ex) {
+    function marcoListener(name, command) {
+        if (command.toLocaleLowerCase() == 'marco') {
+            ex.bot.send('Polo!');
+        }
+    }
+
+    ex.hook.listen('world.command', marcoListener);
+
+    ex.uninstall = function() {
+        ex.hook.remove('world.command', marcoListener);
+    }
+}(marcopolo));
+```
+
+Almost done! By default, extensions will be run once. While this is fine for some extensions, we want this extension to be automatically loaded whenever the bot is loaded. This is easy to do with a call to `ex.setAutoLaunch(shouldAutoload)`
+
+```JavaScript
+var marcopolo = MessageBotExtension('marcopolo');
+
+(function(ex) {
+    function marcoListener(name, command) {
+        if (command.toLocaleLowerCase() == 'marco') {
+            ex.bot.send('Polo!');
+        }
+    }
+
+    ex.hook.listen('world.command', marcoListener);
+
+    ex.uninstall = function() {
+        ex.hook.remove('world.command', marcoListener);
+    }
+
+    ex.setAutoLaunch(true);
+}(marcopolo));
+```
+
+Congratulations! You have now created a basic extension which can be published. To publish an extension go to [blockheadsfans.com/messagebot](http://blockheadsfans.com/messagebot/) and log in. Now go to the Dashboard page and click New Extension. Enter a name and description of your choice. The extension ID should be the same as the variable name used to create your extension. If it is different then your extension won't autoload correctly. In this example it would be `marcopolo`. 
+
+Once you create an extension you can load it into your bot by going to the extensions page, clicking on "Load By ID/URL", and entering the ID you chose. If you want the extension to be listed, please contact me through the Blockheads Forums [here](http://forums.theblockheads.net/new-message?username=Bibliophile&title=MessageBot%20Extension).
