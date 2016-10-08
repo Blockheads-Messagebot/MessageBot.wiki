@@ -119,6 +119,6 @@ var marcopolo = MessageBotExtension('marcopolo');
 }(marcopolo));
 ```
 
-Congratulations! You have now created a basic extension which can be published. To publish an extension go to [blockheadsfans.com/messagebot](http://blockheadsfans.com/messagebot/) and log in. Now go to the Dashboard page and click New Extension. Enter a name and description of your choice. The extension ID should be the same as the variable name used to create your extension. If it is different then your extension won't autoload correctly. In this example it would be `marcopolo`. 
+Congratulations! You have now created a basic extension which can be published. To publish an extension go to [blockheadsfans.com/messagebot](http://blockheadsfans.com/messagebot/) and log in. Now go to the Dashboard page and click New Extension. Enter a name and description of your choice. The extension ID should be the same as the variable name used to create your extension. If it is different then your extension won't autoload correctly. In this example it would be `marcopolo`. You can see an example of this [here](http://blockheadsfans.com/messagebot/extension/marcopolo).
 
 Once you create an extension you can load it into your bot by going to the extensions page, clicking on "Load By ID/URL", and entering the ID you chose. If you want the extension to be listed, please contact me through the Blockheads Forums [here](http://forums.theblockheads.net/new-message?username=Bibliophile&title=MessageBot%20Extension).
