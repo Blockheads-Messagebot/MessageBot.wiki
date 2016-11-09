@@ -1,3 +1,4 @@
 Welcome to the Blockheads-MessageBot wiki!
 
-The wiki will eventually contain a guide for creating a basic extension, and a description of each function. It is currently under construction...
+If you are a user, these are the pages most useful to you:
+ - [Advanced Options](https://github.com/Bibliofile/Blockheads-MessageBot/wiki/1.-Advanced-Options)
