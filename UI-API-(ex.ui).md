@@ -27,7 +27,3 @@ Removes a tab from the navigation and the page. `tabContent` should be the div r
 ### ui.removeTabGroup(groupName)
 Removes a group and all child tabs from the page and navigation. 
 
-### ui.addMsg(templateSelector, containerSelector, saveObj)
-Should not be used by extensions. 
-
-
