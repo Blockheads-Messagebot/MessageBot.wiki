@@ -1,8 +1,5 @@
 Provides an interface for interacting with the page easily. These functions can be accessed through `extension.ui.<function>`. 
 
-### ui.toggleMenu()
-Shows or hides the menu of the bot. 
-
 ### ui.notify(text, displayTime = 2)
 Sends a notification to the user which is automatically dismissed after `displayTime` seconds. The `text` parameter will be HTML escaped.
 
@@ -12,7 +9,7 @@ Creates a notification which requires the user's account. The buttons parameter 
 ### ui.buildContentFromTemplate(templateSelector, targetSelector, rules = [])
 Clones the template found by the `templateSelector` and walks through each rule. The rules array must follow this format: `[{selector: '.class', value: ''}]`. Each rule must have a `selector` property. If a `text` or `html` property is provided, then the textContent or innerHTML will be set on the selector. Any other properties will be set with `setAttribute`. 
 
-### ui.addMessageToConsole(message, name = '', nameClass = '')
+### ui.addMessageToConsole(message, name = '', nameClass = '') - DEPRICATED since 6.2.0
 Adds a message to the console.
 
 ### ui.addTab(tabText, groupName = 'main')
