@@ -13,6 +13,7 @@ World:
 UI: 
 - `ui.addMessageToConsole` has been deprecated and will be removed in 6.2. Use `console.write` instead.
 - Event `ui.tabShown` event added, the only argument passed will be the tab which was shown. 
+- `ui.addTabGroup`, can now accept a third argument, `parent`, which can be used to add tab groups within other tab groups.
 
 Hook: 
 - `hook.on` has been added as an alias of `hook.listen`. 
@@ -29,4 +30,12 @@ MessageBotExtension:
 - `MessageBotExtension.isLoaded` has been added to check if an extension is currently loaded. 
 - `MessageBotExtension.install(id)` has been added to install extensions. This should not be used without the user's consent.
 - `MessageBotExtension.uninstall(id)` has been added to uninstall extensions. This should not be used without the user's consent. 
-- Method signature changed to `MessageBotExtension(namespace, uninstall)` to allow creating an uninstall function while creating the extension. If specified here, `this` will be bound to the returned extension. 
+- Method signature changed to `MessageBotExtension(namespace, uninstall)` to allow creating an uninstall function while creating the extension. If specified here, `this` will be bound to the returned extension.
+
+Page Styling: 
+- The bot is now using [Bulma](http://bulma.io/), with a few tweaks.
+  - $primary: #182b73;
+  - $primary-inverse: #fff;
+  - $red: #f00;
+- `.top-right-button` removed. The bot is using `class="button is-primary is-pulled-right"` now. This is safe to use as it relies on Bulma's classes. 
+- `.third-box` removed. Instead, use a container with the class `columns is-multiline` and replace `third-box` with `column is-one-third-desktop is-half-tablet`.
