@@ -14,6 +14,7 @@ UI:
 - `ui.addMessageToConsole` has been deprecated and will be removed in 6.2. Use `console.write` instead.
 - Event `ui.tabShown` event added, the only argument passed will be the tab which was shown. 
 - `ui.addTabGroup`, can now accept a third argument, `parent`, which can be used to add tab groups within other tab groups.
+- `ui.buildContentFromTemplate` can now accept the template and target as nodes rather than selectors.
 
 Hook: 
 - `hook.on` has been added as an alias of `hook.listen`. 
