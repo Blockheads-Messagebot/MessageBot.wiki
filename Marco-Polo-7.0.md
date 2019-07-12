@@ -4,16 +4,16 @@
 0. Send chat messages
 
 ### Distribution note
-Extensions can be loaded from anywhere, so long as you know the URL of the repository that lists it. However, to create an extension which can automatically launch when the bot is loaded, you need an account on GitHub. Once you have an account on GitHub, you can submit a pull request to [this repo](https://github.com/Blockheads-Messagebot/Extensions) with your extension info to have it show up in the default bot.
+Extensions can be loaded from anywhere, so long as you know the URL of the repository that lists it. If you want to list your extension in the default list of extensions you need an account on GitHub. Once you have an account, you can submit a pull request to [this repo](https://github.com/Blockheads-Messagebot/Extensions) with your extension info to have it show up in default list.
 
 ### Tutorial
-This tutorial assumes you have a working knowledge of JavaScript. If you do not, much of the code found here will be confusing. I do not assume any knowledge of Typescript (Though it is used, and I will explain the very basics).
+This tutorial assumes you have a working knowledge of JavaScript. If you do not, much of the code found here will be confusing.
 
 The first step when creating an extension should be to decide what you want to do, in this case, given our goals, we will be creating an extension that acts much like a simplified version of the bot's built in triggers. 
 
 **When someone says `/marco` in chat, our extension should respond with `polo`.**
 
-Simple enough, let's start by creating a new extension. For simplicity and compatibility with both the browser bot and any bots loaded through a terminal, it is highly recommended that you support both Node.js require and fall back on globals if it does not exist. This can be done manually by wrapping all code below in the following wrapper, or by using the [BHMB-Starter](https://github.com/bibliofile/BHMB-Starter) repo.
+Let's start by creating a new extension. For compatibility with both the browser bot and any bots loaded through a terminal, it is highly recommended that you support both Node.js require and fall back on globals if it does not exist. This can be done manually by wrapping all code below in the following wrapper, or by using the [BHMB-Starter](https://github.com/bibliofile/BHMB-Starter) repo.
 
 ```javascript
 (function (global, factory) {
@@ -22,46 +22,14 @@ Simple enough, let's start by creating a new extension. For simplicity and compa
     (factory(global['@bhmb/bot']));
 }(this, (function (bot) { 'use strict';
     const MessageBot = bot.MessageBot
-    // Your code here
+
+    MessageBot.registerExtension('bibliofile/starter', function (ex, world) {
+        // Your code here
+    })
 })))
 ```
 
-For the rest of this tutorial, I'll assume you are using the starter repo.
-
-Open up the `src/index.ts` file, you will see the following, I have added some comments explaining the different parts. 
-
-```typescript
-// Import is essentially `require`, but is the ECMAScript standard
-import { MessageBot } from '@bhmb/bot'
-import { UIExtensionExports } from '@bhmb/ui'
-
-// message is a string, you can also load .css and .html files like this
-import message from './message.txt'
-
-// Register an extension, this will not create your extension (unless developer mode is turned on)
-// 'bibliofile/starter' is your extension ID - change this to an extension ID of your choice. 
-// It is recommended to prefix the ID with your name / Github username, but is not required.
-MessageBot.registerExtension('bibliofile/starter', function(ex) {
-  // ex.bot.send is used to send chat to the server, it accepts two arguments
-  // argument 1: the message to send as a string
-  // argument 2: any parameters to replace, for example sending "{{id}}" 
-  //   and passing the object { id: 'hi' } will result in "hi" being sent.
-  ex.bot.send(message)
-
-  // You can access other extension exports using ex.bot.getExports 
-  // and passing in the extension ID.
-  // Do not assume that the extension has loaded or your code will likely break.
-  // In this case, if the UI extension is not loaded, just return as we can't do any more
-  let ui = ex.bot.getExports('ui') as UIExtensionExports | undefined
-  if (!ui) return
-
-  // notify creates a notification that will go away after a few seconds without 
-  // requiring interaction with the user. 
-  // To see what other methods you can use, take a look at the UIExtensionExports interface
-  // at https://github.com/Blockheads-Messagebot/UI/blob/master/src/index.ts
-  ui.notify('It works!')
-})
-```
+For the rest of this tutorial, I'll assume you are using the above snippet.
 
 All of your extension's functionality should go inside the callback function passed to `MessageBot.registerExtension`. 
 
@@ -79,21 +47,19 @@ In this case since we want to look for `/marco` we could use either the command 
 
 This means that the `addCommand` function takes two arguments and returns nothing. The first argument is a string, the command to add. The second argument is a listener function that takes two arguments. The first argument of the listener function is a [`Player`](https://blockheads-messagebot.github.io/MessageBot/classes/player.html), and the second is an string containing the arguments sent by a player in game. 
 
-For this extension we won't need either of these, so just ignore them for now. Let's add the listener. I've removed everything that we don't need to keep the code short.
+For this extension we won't need either of these, so just ignore them for now. Let's add the listener. I've the wrapper code to keep this short.
 
 ```typescript
-import { MessageBot } from '@bhmb/bot'
-
-MessageBot.registerExtension('Bibliofile/marcopolo', function(ex, world) {
+MessageBot.registerExtension('bibliofile/marcopolo', function(ex, world) {
     ex.world.addCommand('marco', function(player, args) {
         ex.bot.send('Polo!')
     });
 });
 ```
 
-Note: Alternatively, we could have called `world.send`, but this is generally a bad idea for extensions to do since it prevents messages from being split if the user has enabled splitting messages. Additionally, if you want to replace variables in the message easily, the bot's send function can make this easier.
+Note: Alternatively, we could have called `world.send`, but this is generally a bad idea for extensions to do since it prevents messages from being split if the user has enabled splitting messages. Additionally, if you want to replace variables in the message, the bot's send function can make this easier.
 
-At this point, you have code which will run. Go give it a shot! Start the bot, open your developer tools (Try pressing F12), and paste the built code (`npm run build`) into the console tab. Then type `/marco` in chat. If all went well, you will get "Polo!" as a response. If you haven't set up a build system yet, here's the full code:
+At this point, you have code which will run. Go give it a shot! Start the bot, open your developer tools (Try pressing F12), and paste the code into the console tab. Then type `/marco` in chat. If all went well, you will get "Polo!" as a response.
 
 ```javascript
 (function (global, factory) {
@@ -112,13 +78,11 @@ At this point, you have code which will run. Go give it a shot! Start the bot, o
 
 ---
 
-Though the extension works right now, it is not complete. No one but you can use it! To publish it so others can install it, just a few more things need to be added. First, let's add a `remove` function. This function should remove any listeners, and remove any tabs added to the bot. In this extension, we just need to remove the listener. 
+Though the extension works right now, it is not complete. No one but you can use it! To publish it so others can install it, just a few more things need to be added. First, let's add a `remove` function. This function should remove any listeners and/or tabs added to the bot. In this extension, we just need to remove the listener. 
 
 Note: The `remove` function is new in 7.0. Previously only the `uninstall` function was available. The `uninstall` function still exists, but you should only modify it if you need to remove additional information from the browser. It will already clear any storage.
 
 ```JavaScript
-import { MessageBot } from '@bhmb/bot'
-
 MessageBot.registerExtension('Bibliofile/marcopolo', function(ex, world) {
     ex.world.addCommand('marco', function(player, args) {
         ex.bot.send('Polo!')
@@ -136,7 +100,7 @@ Getting started challenges:
 3. Add a second command, `/echo` that lets the player pass an argument to the command which will be sent back to them. For example:
 ```text
 PLAYER: /echo Hello!
-SERVER: Player said "Hello!"
+SERVER: "Player" said "Hello!"
 ```
 4. Add a command `/count` that tells a player how many times they have typed the command in, for example:
 ```text
