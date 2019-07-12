@@ -61,6 +61,8 @@ Note: Alternatively, we could have called `world.send`, but this is generally a 
 
 At this point, you have code which will run. Go give it a shot! Start the bot, open your developer tools (Try pressing F12), and paste the code into the console tab. Then type `/marco` in chat. If all went well, you will get "Polo!" as a response.
 
+If you don't see any response, turn on "developer mode" in the bot's settings and paste the code in again.
+
 ```javascript
 (function (global, factory) {
     typeof exports === 'object' && typeof module !== 'undefined' ? factory(require('@bhmb/bot')) :
