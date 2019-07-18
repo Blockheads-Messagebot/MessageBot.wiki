@@ -9,7 +9,7 @@ Creates a notification which requires the user's account. The buttons parameter 
 ### ui.buildContentFromTemplate(templateSelector, targetSelector, rules = [])
 Clones the template found by the `templateSelector` and walks through each rule. The rules array must follow this format: `[{selector: '.class', value: ''}]`. Each rule must have a `selector` property. If a `text` or `html` property is provided, then the textContent or innerHTML will be set on the selector. Any other properties will be set with `setAttribute`. 
 
-### ui.addMessageToConsole(message, name = '', nameClass = '') - DEPRICATED since 6.2.0
+### ui.addMessageToConsole(message, name = '', nameClass = '') - DEPRECATED since 6.2.0
 Adds a message to the console.
 
 ### ui.addTab(tabText, groupName = 'main')
