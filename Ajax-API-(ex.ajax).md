@@ -1,3 +1,5 @@
+# Note: This tutorial covers the OLD bot, version 6.x. For the current 7.x bot see [here](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+
 Used to make Ajax requests easily. Can be accessed through `extension.ajax.<function>`. All functions here return a promise. 
 
 Note: `paramObj` only accepts shallow objects. 
