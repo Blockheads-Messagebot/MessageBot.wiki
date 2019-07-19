@@ -1,3 +1,5 @@
+OUTDATED: Not supported in latest version of the bot.
+
 As of version 6.0.0, hooks are used to listen to and respond to events within the bot. A complete list of available hooks can be found [here](https://github.com/Bibliofile/Blockheads-MessageBot/blob/master/README.md). 
 
 Hook events can be sent by an extension. They do not need to be created before being checked. 
