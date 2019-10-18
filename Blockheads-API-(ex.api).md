@@ -1,3 +1,5 @@
+# This documentation is for the old bot, for the functions available in the 7.x bot see here: https://blockheads-messagebot.github.io/MessageBot/classes/world.html
+
 Communication with the portal API is handled through the `api` object, which can be accessed through `extension.api.<function>`. 
 
 All functions here return a promise. 
