@@ -1,3 +1,5 @@
+# This is out of date, for the 7.x bot see [here](https://github.com/Blockheads-Messagebot/UI/blob/master/src/index.ts#L27)
+
 Provides an interface for interacting with the page easily. These functions can be accessed through `extension.ui.<function>`. 
 
 ### ui.notify(text, displayTime = 2)
