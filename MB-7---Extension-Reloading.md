@@ -1,5 +1,7 @@
 When developing an extension it can be helpful to load a new version of extension code without refreshing the page. This can be done by making a few small changes to your code.
 
+**Note: If you turn on developer mode under settings, this is done automatically for you.**
+
 To start, let's use a simple demo extension. 
 
 ```javascript
