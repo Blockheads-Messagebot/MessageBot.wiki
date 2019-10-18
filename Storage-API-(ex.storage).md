@@ -1,3 +1,5 @@
+# This is out of date. See [here](https://blockheads-messagebot.github.io/MessageBot/classes/storage.html) for up to date docs.
+
 To make it easier to save and retrieve data between launches, `extension.storage.<function>` exists. The `local` parameter determines whether or not the stored item is saved with the world ID as part of the name.
 
 ### storage.clearNamespace(namespace)
